@@ -35,9 +35,9 @@ J'ai vérifié l'édition de Windows, activé le Bureau à distance, autorisé l
 Enable-NetFirewallRule -DisplayGroup "Bureau à distance"
 ```
 
-![Capture 1 : édition de Windows (À propos de)](images/capture01-edition-windows.png)
+![Capture 1 : édition de Windows (À propos de)](images/capture01-edition-windows.PNG)
 
-![Capture 2 : Bureau à distance activé + nom du PC](images/capture02-bureau-distance-active.png)
+![Capture 2 : Bureau à distance activé + nom du PC](images/capture02-bureau-distance-active.PNG)
 
 ![Capture 3 : utilisateurs autorisés](images/capture03-utilisateurs-autorises.png)
 
@@ -57,9 +57,9 @@ Depuis le client, le test du port 3389 échouait (`TcpTestSucceeded = False`) al
 3. Avec la commande `qwinsta`, j'ai constaté que l'écouteur `rdp-tcp` était absent.
 4. J'ai **redémarré** le PC : l'écouteur `rdp-tcp` est apparu à l'état « Écouter ».
 
-![Capture 4: résultat de qwinsta avec la ligne rdp-tcp](images/capture05-qwinsta.png)
+![Capture 4: résultat de qwinsta avec la ligne rdp-tcp](images/capture05-qwinsta.PNG)
 
-![Capture 5 : Test-NetConnection localhost -Port 3389 = True](images/capture06-test-port-local.png)
+![Capture 5 : Test-NetConnection localhost -Port 3389 = True](images/capture06-test-port-local.PNG)
 
 ### Résultat
 Le port 3389 est ouvert et le serveur accepte les connexions RDP.
@@ -77,11 +77,11 @@ Je me suis connectée au serveur depuis le second PC Windows avec l'outil Connex
 3. Identifiants du compte du serveur (`DESKTOP-EUVOCP5\HP`) et acceptation de l'avertissement de certificat.
 4. Exploration des options : *Affichage*, *Ressources locales*, *Expérience*.
 
-![Capture 6 : test du port depuis le client = True](images/capture07-test-port-client.png)
+![Capture 6 : test du port depuis le client = True](images/capture07-test-port-client.PNG)
 
-![Capture 7 : fenêtre mstsc remplie](images/capture08-mstsc.png)
+![Capture 7 : fenêtre mstsc remplie](images/capture08-mstsc.PNG)
 
-![Capture 8 : bureau distant affiché](images/capture09-bureau-distant.png)
+![Capture 8 : bureau distant affiché](images/capture09-bureau-distant.PNG)
 
 
 
@@ -109,9 +109,9 @@ sudo apt install freerdp2-x11
 xfreerdp /v:192.168.1.183 /u:HP /p:'********' /cert:ignore
 ```
 
-![Capture 9 : installation du client RDP](images/capture11-installation-freerdp.png)
+![Capture 9 : installation du client RDP](images/capture11-installation-freerdp.PNG)
 
-![Capture 10 : commande xfreerdp lancée](images/capture12-commande-xfreerdp.png)
+![Capture 10 : commande xfreerdp lancée](images/capture12-commande-xfreerdp.PNG)
 
 ### Résultat
 La connexion depuis le client Linux (WSL) s'établit correctement, sans message d'erreur. La fenêtre du bureau distant du serveur s'ouvre et je peux le contrôler depuis Ubuntu, comme depuis le client Windows.
