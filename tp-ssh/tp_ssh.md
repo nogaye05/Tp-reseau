@@ -1,24 +1,12 @@
-﻿# Compte rendu du TP : Mise en place du protocole SSH
+﻿# Rapport de TP : Mise en place du protocole SSH
 
-| | |
-|---|---|
-| **Étudiante** | Nogaye |
-| **Formation** | L3 GLSI, DGI-ESP / UCAD |
-| **Module** | Services Réseaux Avancés |
-| **Enseignant** | Dr. GUEYE |
-| **Année universitaire** | 2026-2027 |
-| **Date** | 19 novembre 2026 |
 
-## Table des matières
+**Étudiante**                 Ndeye Nogaye Sy 
+**Formation**                  L3 GLSI, DGI-ESP / UCAD 
+**Module**                     Services Réseaux Avancés 
+**Enseignant**                 Dr. GUEYE 
+**Année universitaire**        2026-2027 
 
-1. [Introduction](#introduction)
-2. [Environnement de travail](#environnement-de-travail)
-3. [Installation du serveur SSH](#1-installation-du-serveur-ssh)
-4. [Connexion SSH depuis le client](#2-connexion-ssh-depuis-le-client)
-5. [Configuration des clés SSH](#3-configuration-des-clés-ssh)
-6. [Tunnel SSH en ligne de commande](#4-tunnel-ssh-en-ligne-de-commande)
-7. [Difficultés rencontrées](#difficultés-rencontrées)
-8. [Conclusion](#conclusion)
 
 ## Introduction
 
@@ -266,8 +254,6 @@ La requête renvoie la ligne `Tunnel SSH OK`, ce qui prouve que la connexion à 
 
 - **Emplacement de la clé** : lors du premier `ssh-keygen`, j'avais saisi un chemin personnalisé à la question sur l'emplacement du fichier, ce qui a placé la clé hors de `~/.ssh`. J'ai supprimé ces fichiers et régénéré la clé en acceptant l'emplacement par défaut.
 - **Tunnel inactif** : le navigateur affichait d'abord `ERR_CONNECTION_REFUSED` sur `localhost:1024`. Cela venait du fait que la session SSH portant le tunnel n'était pas ouverte. Une fois la commande relancée et la fenêtre laissée ouverte, la page Apache s'est affichée.
-- **Avertissement sur l'empreinte de l'hôte** : après avoir recréé le conteneur serveur, la connexion depuis Windows affichait `REMOTE HOST IDENTIFICATION HAS CHANGED`. Le nouveau conteneur avait généré de nouvelles clés d'hôte, qui ne correspondaient plus à l'empreinte enregistrée dans `known_hosts`. J'ai supprimé l'ancienne empreinte avec `ssh-keygen -R "[localhost]:2222"`, puis accepté la nouvelle. Ce mécanisme sert à détecter une usurpation de serveur.
-- **Connexion refusée** : après la recréation des conteneurs, la connexion au serveur affichait `Connection refused`, car le service SSH n'était pas démarré. Il faut le relancer avec `service ssh start`.
 - **Environnement Docker** : l'absence de systemd dans les conteneurs a nécessité l'emploi de `service` à la place de `systemctl`.
 
 ## Conclusion
