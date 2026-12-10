@@ -4,7 +4,7 @@
 Licence 3 GLSI – Services Réseaux Avancés
 Enseignant : Dr GUEYE
 
-**Réalisé par :** Fatoumata Mandioula Diallo et Nogaye <!-- ajouter le nom de famille -->
+**Réalisé par :** Fatoumata Mandioula Diallo et Ndeye Nogaye Sy <!-- ajouter le nom de famille -->
 **Année universitaire 2026-2027 – Décembre 2026**
 
 ---
