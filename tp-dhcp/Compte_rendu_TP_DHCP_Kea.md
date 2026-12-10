@@ -40,10 +40,10 @@ Le TP est réalisé sur un seul ordinateur, avec VirtualBox et deux machines vir
 | Pool d'adresses dynamiques | `192.168.10.100` à `192.168.10.200` |
 | Adresse MAC du client | `08:00:27:6e:fa:bd`, à laquelle l'adresse `192.168.10.50` est réservée |
 
-![Machine virtuelle serveur dans VirtualBox](images/01-vm-serveur.png)
+![Machine virtuelle serveur dans VirtualBox](images/1_5.png)
 *Machine virtuelle du serveur dans VirtualBox.*
 
-![Machine virtuelle client dans VirtualBox](images/02-vm-client.png)
+![Machine virtuelle client dans VirtualBox](images/1_2.png)
 *Machine virtuelle du client dans VirtualBox.*
 
 <!-- TODO : ajouter une capture des paramètres réseau des deux machines (réseau interne reseau-dhcp) -->
@@ -61,7 +61,7 @@ sudo nmcli connection up reseau-dhcp
 ip -br address
 ```
 
-![ip -br address du serveur](images/03-ip-serveur-enp0s9.png)
+![ip -br address du serveur](images/1_6.png)
 *Le serveur porte l'adresse 192.168.10.1/24 sur `enp0s9`.*
 
 ### 3.2 Installation du paquet
@@ -73,10 +73,10 @@ kea-dhcp4 -V
 sudo cp /etc/kea/kea-dhcp4.conf /etc/kea/kea-dhcp4.conf.bak
 ```
 
-![Installation du paquet kea-dhcp4-server](images/04-installation-kea.png)
+![Installation du paquet kea-dhcp4-server](images/1_7.png)
 *Installation du paquet `kea-dhcp4-server`.*
 
-![Version de Kea](images/05-version-kea.png)
+![Version de Kea](images/1_8.png)
 *Version de Kea installée : 2.6.3, et sauvegarde du fichier de configuration d'origine.*
 
 ### 3.3 Fichier de configuration
@@ -149,10 +149,10 @@ sudo journalctl -u kea-dhcp4-server -f
 
 Dans cet environnement, la commande de test affiche `Syntax check failed with: Unable to open file /etc/kea/kea-dhcp4.conf` (voir la capture). Le service démarre pourtant correctement et apparaît dans l'état `active (running)`. Le journal confirme que la configuration est bien chargée (`DHCP4_CONFIG_COMPLETE`) et que le serveur Kea DHCPv4 2.6.3 est démarré.
 
-![Test de configuration et état du service](images/06-test-config-service.png)
+![Test de configuration et état du service](images/1_10.png)
 *Résultat de `kea-dhcp4 -t`, redémarrage et état `active (running)` du service.*
 
-![Journal du service kea-dhcp4-server](images/07-journal-kea.png)
+![Journal du service kea-dhcp4-server](images/1_13.png)
 *Journal du service : configuration chargée, démarrage de Kea DHCPv4, puis réception des premiers paquets DHCP.*
 
 ## 5. Étape 3 : observation du cycle DORA avec Wireshark
@@ -183,10 +183,10 @@ Le fichier est ensuite copié sur le PC hôte avec `scp`, puis ouvert dans Wires
 scp fatoumata-mandioula@192.168.1.11:/tmp/dora.pcap .
 ```
 
-![Connexion neuve sur le client](images/09-client-connexion-neuve.png)
+![Connexion neuve sur le client](images/2.png)
 *Sur le client : création de la connexion `test-dhcp` et adresse obtenue.*
 
-![Captures tcpdump sur le serveur](images/10-tcpdump-4-paquets.png)
+![Captures tcpdump sur le serveur](images/2_1.png)
 *Sur le serveur : une première capture de 2 paquets, puis une capture de 4 paquets (cycle DORA complet) avec l'option `-Z root`.*
 
 ### 5.2 Analyse des messages
@@ -200,17 +200,17 @@ Le filtre `bootp` affiche les quatre messages de l'échange, qui portent tous le
 
 L'adresse proposée est bien `192.168.10.50`, et non une adresse du pool, ce qui montre que la réservation par adresse MAC est prioritaire.
 
-![Les quatre paquets DORA dans Wireshark](images/11-wireshark-dora.png)
+![Les quatre paquets DORA dans Wireshark](images/2_2.png)
 *Les quatre paquets Discover, Offer, Request et ACK, filtrés avec `bootp`.*
 
-![Détail du paquet Offer](images/12-wireshark-offer.png)
+![Détail du paquet Offer](images/2_3.png)
 *Détail du paquet Offer : `Your (client) IP address : 192.168.10.50`.*
 
 ### 5.3 Cas d'un renouvellement de bail
 
 Lors d'un premier essai, la capture ne contenait que deux paquets, un Request suivi d'un ACK, avec le même identifiant de transaction. Le client disposait déjà d'un bail pour `192.168.10.50` et le redemandait directement, sans repasser par les messages Discover et Offer. Cette capture illustre le renouvellement d'un bail : le serveur confirme la même adresse.
 
-![Premiers essais de capture](images/08-tcpdump-premiers-essais.png)
+![Premiers essais de capture](images/1_12.png)
 *Premiers essais de capture avec `tcpdump` : la dernière capture ne contient que 2 paquets, et le fichier appartient à l'utilisateur `tcpdump`.*
 
 <!-- TODO : ajouter la capture Wireshark montrant le Request suivi de l'ACK (renouvellement) -->
@@ -228,10 +228,10 @@ ip -br address
 
 À chaque renouvellement, le poste dont l'adresse MAC est `08:00:27:6e:fa:bd` reçoit systématiquement l'adresse `192.168.10.50/24`, qui est hors du pool dynamique. Le bail correspondant porte le nom d'hôte `poste-reserve` défini dans la réservation.
 
-![Client après déconnexion et reconnexion](images/13-client-renouvellements.png)
+![Client après déconnexion et reconnexion](images/1_11.png)
 *Après `nmcli device disconnect` puis `connect`, le client reçoit `192.168.10.50/24`.*
 
-![Client après un nouveau cycle de la connexion test-dhcp](images/14-client-test-dhcp.png)
+![Client après un nouveau cycle de la connexion test-dhcp](images/2_7.png)
 *Même résultat après avoir coupé puis relevé la connexion `test-dhcp`.*
 
 ## 7. Étape 5 : base de données MySQL et API REST
@@ -242,7 +242,7 @@ ip -br address
 sudo apt install kea-admin mysql-server kea-ctrl-agent -y
 ```
 
-![Installation de kea-admin, mysql-server et kea-ctrl-agent](images/15-installation-mysql-api.png)
+![Installation de kea-admin, mysql-server et kea-ctrl-agent](images/2_4.png)
 *Installation des paquets nécessaires.*
 
 ### 7.2 Création de la base et de l'utilisateur
@@ -259,7 +259,7 @@ SET GLOBAL log_bin_trust_function_creators = 1;
 EXIT;
 ```
 
-![Création de la base kea et de l'utilisateur](images/16-mysql-creation-base.png)
+![Création de la base kea et de l'utilisateur](images/2_5.png)
 *Création de la base `kea` et de l'utilisateur dans MySQL.*
 
 ### 7.3 Initialisation du schéma avec kea-admin
@@ -270,7 +270,7 @@ sudo kea-admin db-init mysql -u kea -p 'Passer123' -n kea
 
 La commande crée les tables nécessaires à Kea et affiche la version du schéma à la fin (22.2). Les avertissements sur l'usage d'un mot de passe en ligne de commande sont normaux.
 
-![Sortie de kea-admin db-init](images/17-kea-admin-db-init.png)
+![Sortie de kea-admin db-init](images/2_6.png)
 *Initialisation du schéma : `Schema version reported after initialization: 22.2`.*
 
 ### 7.4 Bascule de la configuration vers MySQL
@@ -298,10 +298,10 @@ Chemin trouvé : `/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_lease_cmds.so`
 ],
 ```
 
-![Recherche de la bibliothèque lease_cmds](images/18-hook-lease-cmds.png)
+![Recherche de la bibliothèque lease_cmds](images/2_8.png)
 *Recherche du chemin de la bibliothèque `libdhcp_lease_cmds.so`.*
 
-![Nouvelle configuration avec MySQL](images/19-config-mysql.png)
+![Nouvelle configuration avec MySQL](images/2_9.png)
 *Écriture de la nouvelle configuration avec le stockage MySQL et le hook `lease_cmds`.*
 
 ### 7.5 Redémarrage des services
@@ -318,7 +318,7 @@ Les deux services sont actifs, et `kea-ctrl-agent` écoute sur `127.0.0.1`, port
 
 Le client est ensuite déconnecté puis reconnecté pour qu'un bail soit enregistré dans la base.
 
-![Les deux services actifs](images/20-services-actifs.png)
+![Les deux services actifs](images/2_10.png)
 *`kea-dhcp4-server` et `kea-ctrl-agent` sont tous deux `active (running)`.*
 
 ### 7.6 Interrogation de l'API REST
@@ -366,10 +366,10 @@ La réponse indique « 1 IPv4 lease(s) found » avec un résultat 0, et le bail 
 ]
 ```
 
-![Port 8000 en écoute et erreur 401](images/21-api-401.png)
+![Port 8000 en écoute et erreur 401](images/2_11.png)
 *Le port 8000 est en écoute, la requête sans identifiants renvoie 401, et la configuration de `kea-ctrl-agent` montre l'authentification de base.*
 
-![Réponse de lease4-get-all](images/22-api-lease4-get-all.png)
+![Réponse de lease4-get-all](images/2_13.png)
 *Commande `curl` avec identifiants et réponse JSON de `lease4-get-all`.*
 
 ### 7.7 Vérification dans la base MySQL
@@ -381,7 +381,7 @@ sudo mysql -e "SELECT INET_NTOA(address) AS ip, HEX(hwaddr) AS mac,
   valid_lifetime FROM kea.lease4;"
 ```
 
-![SELECT sur la table kea.lease4](images/23-select-lease4.png)
+![SELECT sur la table kea.lease4](images/2_12.png)
 *La table `kea.lease4` contient le bail de `192.168.10.50`.*
 
 La réponse de l'API et la ligne présente dans la table `lease4` valident le point de vérification du TP : le bail du poste réservé provient de la base MySQL, ce qui prouve que le backend a bien basculé.
