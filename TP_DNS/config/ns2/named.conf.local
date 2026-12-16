@@ -1,0 +1,13 @@
+include "/etc/bind/transfer-key.conf";
+zone "groupe5.lab" {
+    type slave;
+    file "/var/cache/bind/db.groupe5.lab";
+    masters { 192.168.5.10; };
+};
+
+zone "5.168.192.in-addr.arpa" {
+    type slave;
+    file "/var/cache/bind/db.192.168.5";
+    masters { 192.168.5.10; };
+};
+server 192.168.5.10 { keys { transfer-key; }; };

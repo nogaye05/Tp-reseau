@@ -1,0 +1,15 @@
+$TTL 604800
+@   IN  SOA ns1.groupe5.lab. admin.groupe5.lab. (
+            2026121601  ; serial
+            604800      ; refresh
+            86400       ; retry
+            2419200     ; expire
+            604800 )    ; negative cache TTL
+
+@   IN  NS  ns1.groupe5.lab.
+@   IN  NS  ns2.groupe5.lab.
+
+5   IN  PTR dhcp.groupe5.lab.
+10  IN  PTR ns1.groupe5.lab.
+11  IN  PTR ns2.groupe5.lab.
+20  IN  PTR srv-web.groupe5.lab.

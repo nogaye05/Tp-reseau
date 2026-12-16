@@ -1,0 +1,28 @@
+$TTL 604800
+
+@   IN   SOA ns1.groupe5.lab.  admin.groupe5.lab. (
+             2026121604  ; serial
+             604800      ; refresh
+             86400       ; retry
+             2419200     ; expire
+             604800)     ; negative cache TTL
+
+
+@    IN    NS     ns1.groupe5.lab.
+@    IN    NS     ns2.groupe5.lab.
+
+
+ns1     IN   A  192.168.5.10
+ns2     IN   A  192.168.5.11
+dhcp    IN   A  192.168.5.5
+srv-web IN   A  192.168.5.20
+client1 IN   A  192.168.5.100
+
+ssh    iN  CNAME  srv-web
+novnc  IN  CNAME  srv-web
+
+
+@     IN  MX   10   srv-web.groupe5.lab.
+@     IN  TXT "v=spf1 mx -all"
+groupe5.lab. 604800 IN TXT "v=spf1 mx -all"
+test.groupe5.lab. 604800 IN A 192.168.5.50
