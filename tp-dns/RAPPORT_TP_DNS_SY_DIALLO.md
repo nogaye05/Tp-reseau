@@ -9,7 +9,7 @@
 | **Réseau** | `192.168.5.0/24` |
 | **Date de réalisation** | 15 – 16 décembre 2026 |
 
-> **Convention des captures** : toutes les captures sont dans le dossier `TP_DNS/` et gardent leur nom d'origine (`0.png`, `1_5.png`, `2_4.png`, …). Le chemin complet `TP_DNS/<nom>.png` est utilisé dans ce rapport pour qu'il n'y ait aucun conflit avec les fichiers des autres binômes sur le dépôt.
+> **Convention des captures** : toutes les captures sont dans le dossier `images/` et gardent leur nom d'origine (`0.png`, `1_5.png`, `2_4.png`, …). Le chemin complet `images/<nom>.png` est utilisé dans ce rapport pour qu'il n'y ait aucun conflit avec les fichiers des autres binômes sur le dépôt.
 
 ---
 
@@ -52,7 +52,7 @@ Nous avons préparé les cinq machines virtuelles (VirtualBox, Ubuntu 25.10) : m
   sudo reboot
   ```
 
-  ![Mode console](TP_DNS/0.png)
+  ![Mode console](images/0.png)
 
 - Nom d'hôte de chaque VM (les VM sont des clones, on régénère aussi le `machine-id`) :
 
@@ -65,10 +65,10 @@ Nous avons préparé les cinq machines virtuelles (VirtualBox, Ubuntu 25.10) : m
 
   | Machine | Capture |
   |---|---|
-  | ns1 | ![ns1](TP_DNS/0_1.png) ![Connexion ns1](TP_DNS/0_1_1.png) |
-  | ns2 | ![ns2](TP_DNS/0_2.png) |
-  | dhcp | ![dhcp](TP_DNS/0_3.png) |
-  | srv-web | ![srv-web et service SSH actif](TP_DNS/0_4.png) |
+  | ns1 | ![ns1](images/0_1.png) ![Connexion ns1](images/0_1_1.png) |
+  | ns2 | ![ns2](images/0_2.png) |
+  | dhcp | ![dhcp](images/0_3.png) |
+  | srv-web | ![srv-web et service SSH actif](images/0_4.png) |
 
 - Ajout d'une deuxième carte réseau sur le réseau interne `labnet` pour chaque VM (client1 sur sa carte 1) :
 
@@ -76,7 +76,7 @@ Nous avons préparé les cinq machines virtuelles (VirtualBox, Ubuntu 25.10) : m
   .\VBoxManage.exe modifyvm "ns1" --nic2 intnet --intnet2 labnet
   ```
 
-  ![VBoxManage labnet](TP_DNS/1.png)
+  ![VBoxManage labnet](images/1.png)
 
 - Adresse IP fixe sur `ns1` (profil NetworkManager `labnet`, `192.168.5.10/24`), puis vérification :
 
@@ -88,9 +88,9 @@ Nous avons préparé les cinq machines virtuelles (VirtualBox, Ubuntu 25.10) : m
   ping -c 2 8.8.8.8
   ```
 
-  ![Configuration réseau de ns1](TP_DNS/1_1.png)
-  ![ip -br a sur ns1](TP_DNS/1_1_1.png)
-  ![Ping 8.8.8.8](TP_DNS/1_1_2.png)
+  ![Configuration réseau de ns1](images/1_1.png)
+  ![ip -br a sur ns1](images/1_1_1.png)
+  ![Ping 8.8.8.8](images/1_1_2.png)
 
 ### Résultat
 
@@ -111,7 +111,7 @@ sudo apt update
 sudo apt install -y bind9 bind9-utils bind9-dnsutils
 ```
 
-![Installation de BIND9](TP_DNS/1_2.png)
+![Installation de BIND9](images/1_2.png)
 
 Fichier `/etc/bind/named.conf.options` :
 
@@ -134,14 +134,14 @@ options {
 };
 ```
 
-![named.conf.options](TP_DNS/1_3.png)
+![named.conf.options](images/1_3.png)
 
 ```bash
 sudo systemctl restart named
 sudo systemctl status named --no-pager
 ```
 
-![Service named actif](TP_DNS/1_4.png)
+![Service named actif](images/1_4.png)
 
 Test du cache : la même requête `dig` lancée deux fois.
 
@@ -151,8 +151,8 @@ dig @192.168.5.10 www.wikipedia.org
 
 | Essai | Capture | Query time |
 |---|---|---|
-| 1ʳᵉ requête (résolution complète) | ![Premier dig](TP_DNS/1_4_1.png) | **284 msec** |
-| 2ᵉ requête (réponse du cache) | ![Second dig](TP_DNS/1_4_2.png) | **1 msec** |
+| 1ʳᵉ requête (résolution complète) | ![Premier dig](images/1_4_1.png) | **284 msec** |
+| 2ᵉ requête (réponse du cache) | ![Second dig](images/1_4_2.png) | **1 msec** |
 
 ### Résultat
 
@@ -177,7 +177,7 @@ zone "groupe5.lab" {
 };
 ```
 
-![Déclaration de la zone](TP_DNS/1_5_1.png)
+![Déclaration de la zone](images/1_5_1.png)
 
 Fichier de zone `/etc/bind/zones/db.groupe5.lab` :
 
@@ -206,8 +206,8 @@ novnc   IN  CNAME   srv-web
 @       IN  TXT     "v=spf1 mx -all"
 ```
 
-![Fichier de zone commenté](TP_DNS/1_5.png)
-![Fichier de zone (autre vue)](TP_DNS/1_5_0.png)
+![Fichier de zone commenté](images/1_5.png)
+![Fichier de zone (autre vue)](images/1_5_0.png)
 
 Validation et rechargement :
 
@@ -217,7 +217,7 @@ sudo named-checkconf
 sudo systemctl reload named
 ```
 
-![named-checkzone OK](TP_DNS/1_5_2.png)
+![named-checkzone OK](images/1_5_2.png)
 
 Tests avec `dig` (A, CNAME, MX, TXT, SOA) :
 
@@ -230,7 +230,7 @@ dig @192.168.5.10 groupe5.lab TXT +short
 dig @192.168.5.10 groupe5.lab SOA +short
 ```
 
-![Premiers tests dig](TP_DNS/1_5_3.png)
+![Premiers tests dig](images/1_5_3.png)
 
 **Configuration de `srv-web`** (IP fixe `192.168.5.20`) et connexion par nom :
 
@@ -240,7 +240,7 @@ sudo nmcli connection add type ethernet ifname enp0s8 con-name labnet \
 sudo nmcli connection up labnet
 ```
 
-![IP de srv-web](TP_DNS/1_6_1.png)
+![IP de srv-web](images/1_6_1.png)
 
 ```bash
 sudo resolvectl dns enp0s8 192.168.5.10
@@ -248,7 +248,7 @@ sudo resolvectl domain enp0s8 groupe5.lab
 ssh fatoumata-mandioula@ssh.groupe5.lab
 ```
 
-![Connexion SSH par nom](TP_DNS/1_6.png)
+![Connexion SSH par nom](images/1_6.png)
 
 Test du service noVNC par son nom (`novnc.groupe5.lab`, port 6080) :
 
@@ -256,7 +256,7 @@ Test du service noVNC par son nom (`novnc.groupe5.lab`, port 6080) :
 curl -I http://novnc.groupe5.lab:6080/vnc.html
 ```
 
-![noVNC par nom : HTTP 200](TP_DNS/1_6_2.png)
+![noVNC par nom : HTTP 200](images/1_6_2.png)
 
 **Modification de la zone avec incrément du serial** (ajout de l'enregistrement TXT SPF, serial `…01` → `…02`) :
 
@@ -267,13 +267,13 @@ sudo named-checkzone groupe5.lab /etc/bind/zones/db.groupe5.lab
 sudo systemctl reload named
 ```
 
-![Ajout TXT et serial 02](TP_DNS/1_7.png)
+![Ajout TXT et serial 02](images/1_7.png)
 
 Tests complets après modification :
 
-![dig ns1, srv-web, ssh](TP_DNS/1_7_1.png)
-![dig novnc, MX, TXT, SOA, NS](TP_DNS/1_7_2.png)
-![SSH par nom depuis ns1](TP_DNS/1_7_3.png)
+![dig ns1, srv-web, ssh](images/1_7_1.png)
+![dig novnc, MX, TXT, SOA, NS](images/1_7_2.png)
+![SSH par nom depuis ns1](images/1_7_3.png)
 
 ### Résultat
 
@@ -326,7 +326,7 @@ dig @192.168.5.10 -x 192.168.5.5  +short
 dig @192.168.5.10 -x 192.168.5.11 +short
 ```
 
-![Zone inverse et tests dig -x](TP_DNS/1_7_4.png)
+![Zone inverse et tests dig -x](images/1_7_4.png)
 
 ### Résultat
 
@@ -340,7 +340,7 @@ Les quatre résolutions inverses renvoient les bons noms : `ns1`, `srv-web`, `dh
 
 Nous avons installé Kea DHCPv4 sur la VM `dhcp` (`192.168.5.5`) pour distribuer aux clients les serveurs DNS et le `domain-name`. Nous avons ensuite vérifié sur `client1`, puis testé `ping srv-web` avec le nom court.
 
-> Le service Kea a été désactivé sur `srv-web` pour qu'un seul serveur DHCP reste actif : voir la capture [`TP_DNS/0_4.png`](TP_DNS/0_4.png).
+> Le service Kea a été désactivé sur `srv-web` pour qu'un seul serveur DHCP reste actif : voir la capture [`images/0_4.png`](images/0_4.png).
 
 ### Comment
 
@@ -354,8 +354,8 @@ Nous avons installé Kea DHCPv4 sur la VM `dhcp` (`192.168.5.5`) pour distribuer
   sudo apt install -y kea-dhcp4-server
   ```
 
-  ![IP de la VM dhcp et ping ns1](TP_DNS/1_8.png)
-  ![Installation de kea-dhcp4-server](TP_DNS/1_8_1.png)
+  ![IP de la VM dhcp et ping ns1](images/1_8.png)
+  ![Installation de kea-dhcp4-server](images/1_8_1.png)
 
 - Configuration `/etc/kea/kea-dhcp4.conf` :
 
@@ -388,7 +388,7 @@ Nous avons installé Kea DHCPv4 sur la VM `dhcp` (`192.168.5.5`) pour distribuer
   }
   ```
 
-  ![Configuration de Kea](TP_DNS/1_8_2.png)
+  ![Configuration de Kea](images/1_8_2.png)
 
 - Démarrage du service :
 
@@ -397,7 +397,7 @@ Nous avons installé Kea DHCPv4 sur la VM `dhcp` (`192.168.5.5`) pour distribuer
   sudo systemctl status kea-dhcp4-server --no-pager
   ```
 
-  ![Service Kea actif](TP_DNS/1_8_3.png)
+  ![Service Kea actif](images/1_8_3.png)
 
 - Vérification sur `client1` (adresse, DNS reçus, nom court) :
 
@@ -408,7 +408,7 @@ Nous avons installé Kea DHCPv4 sur la VM `dhcp` (`192.168.5.5`) pour distribuer
   nslookup srv-web
   ```
 
-  ![client1 : IP, DNS et ping srv-web](TP_DNS/1_8_4.png)
+  ![client1 : IP, DNS et ping srv-web](images/1_8_4.png)
 
 - Journal de Kea (échange DHCP complet) :
 
@@ -416,7 +416,7 @@ Nous avons installé Kea DHCPv4 sur la VM `dhcp` (`192.168.5.5`) pour distribuer
   sudo tail -n 20 /var/log/kea/kea-dhcp4.log
   ```
 
-  ![Journal Kea : DISCOVER, OFFER, REQUEST, ACK](TP_DNS/1_8_4_1.png)
+  ![Journal Kea : DISCOVER, OFFER, REQUEST, ACK](images/1_8_4_1.png)
 
 ### Résultat
 
@@ -445,11 +445,11 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
   sudo systemctl reload named
   ```
 
-  ![ns1 : allow-transfer et notify](TP_DNS/1_9.png)
+  ![ns1 : allow-transfer et notify](images/1_9.png)
 
 - **Côté `ns2`** — options (cache récursif limité au LAN) :
 
-  ![named.conf.options de ns2](TP_DNS/1_9_1.png)
+  ![named.conf.options de ns2](images/1_9_1.png)
 
   et zones de type `slave` (`secondary`) pointant vers le primaire :
 
@@ -471,7 +471,7 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
   sudo systemctl restart named
   ```
 
-  ![Zones slave sur ns2](TP_DNS/1_9_2.png)
+  ![Zones slave sur ns2](images/1_9_2.png)
 
 - **Vérification du transfert initial** : les fichiers de zone apparaissent dans `/var/cache/bind/` de `ns2`, et `ns2` répond (zone directe, inverse et résolution externe).
 
@@ -482,7 +482,7 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
   dig @192.168.5.11 www.wikipedia.org
   ```
 
-  ![Fichiers de zone et tests sur ns2](TP_DNS/1_9_3.png)
+  ![Fichiers de zone et tests sur ns2](images/1_9_3.png)
 
 - **Propagation d'une modification** : ajout de `test.groupe5.lab` sur `ns1`, serial `…02` → `…03`.
 
@@ -493,7 +493,7 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
   sudo systemctl reload named
   ```
 
-  ![Modification de la zone sur ns1](TP_DNS/1_9_4.png)
+  ![Modification de la zone sur ns1](images/1_9_4.png)
 
   Contrôle sur `ns2` :
 
@@ -502,7 +502,7 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
   dig @192.168.5.11 groupe5.lab SOA +short
   ```
 
-  ![Propagation constatée sur ns2](TP_DNS/1_9_5.png)
+  ![Propagation constatée sur ns2](images/1_9_5.png)
 
 - **AXFR depuis le client** (avec transfert limité à l'IP de `ns2`) :
 
@@ -511,11 +511,11 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
   dig @192.168.5.11 groupe5.lab AXFR     # depuis client1
   ```
 
-  ![AXFR refusé depuis client1](TP_DNS/1_10.png)
+  ![AXFR refusé depuis client1](images/1_10.png)
 
   Le même AXFR lancé depuis `ns2` (le seul autorisé) réussit :
 
-  ![AXFR réussi depuis ns2 : 14 enregistrements](TP_DNS/1_10_1.png)
+  ![AXFR réussi depuis ns2 : 14 enregistrements](images/1_10_1.png)
 
 - **Arrêt de `ns1`** : avec `ns1` arrêté, `client1` continue de résoudre les noms grâce à `ns2`.
 
@@ -526,8 +526,8 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
   ping -c 2 srv-web
   ```
 
-  ![Résolution via ns2](TP_DNS/1_10_2.png)
-  ![ping srv-web avec ns1 arrêté](TP_DNS/1_10_3.png)
+  ![Résolution via ns2](images/1_10_2.png)
+  ![ping srv-web avec ns1 arrêté](images/1_10_3.png)
 
 ### Résultat
 
@@ -558,8 +558,8 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
 
    > Le secret de la clé est volontairement absent de ce rapport.
 
-   ![Génération de la clé TSIG et copie vers ns2](TP_DNS/1_11.png)
-   ![Installation de la clé sur ns2](TP_DNS/1_11_1.png)
+   ![Génération de la clé TSIG et copie vers ns2](images/1_11.png)
+   ![Installation de la clé sur ns2](images/1_11_1.png)
 
 2. Configuration de `ns1` : inclusion de la clé et remplacement de l'autorisation par IP par une autorisation par clé :
 
@@ -571,7 +571,7 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
    sudo systemctl reload named
    ```
 
-   ![Configuration TSIG sur ns1](TP_DNS/1_11_2.png)
+   ![Configuration TSIG sur ns1](images/1_11_2.png)
 
 3. Configuration de `ns2` : inclusion de la clé et déclaration du serveur maître avec sa clé :
 
@@ -581,16 +581,16 @@ Nous avons configuré `ns2` (`192.168.5.11`) en serveur secondaire des deux zone
    server 192.168.5.10 { keys { transfer-key; }; };
    ```
 
-   ![Configuration TSIG sur ns2](TP_DNS/1_11_3.png)
+   ![Configuration TSIG sur ns2](images/1_11_3.png)
 
 **Tests et résultat**
 
 | Test | Capture | Résultat |
 |---|---|---|
-| AXFR **sans** clé | ![AXFR sans clé](TP_DNS/1_11_4.png) | `Transfer failed` |
-| AXFR **avec** clé (`dig -y hmac-sha256:transfer-key:…`) | ![Commande avec la clé](TP_DNS/1_11_5_1.png) ![AXFR avec clé](TP_DNS/1_11_5.png) | Transfert réussi, ligne `TSIG … NOERROR`, 14 enregistrements |
-| Variable `SECRET` supprimée, `rndc retransfer`, vérification du SOA | ![Retransfert](TP_DNS/1_12.png) | `ns2` à jour (serial `2026121603`) |
-| Journal de `ns2` après retransfert | ![Journal TSIG](TP_DNS/2_4.png) ![Journal TSIG (vue 2)](TP_DNS/ss.png) | `transferred serial 2026121603: TSIG 'transfer-key'` → `Transfer status: success` |
+| AXFR **sans** clé | ![AXFR sans clé](images/1_11_4.png) | `Transfer failed` |
+| AXFR **avec** clé (`dig -y hmac-sha256:transfer-key:…`) | ![Commande avec la clé](images/1_11_5_1.png) ![AXFR avec clé](images/1_11_5.png) | Transfert réussi, ligne `TSIG … NOERROR`, 14 enregistrements |
+| Variable `SECRET` supprimée, `rndc retransfer`, vérification du SOA | ![Retransfert](images/1_12.png) | `ns2` à jour (serial `2026121603`) |
+| Journal de `ns2` après retransfert | ![Journal TSIG](images/2_4.png) ![Journal TSIG (vue 2)](images/ss.png) | `transferred serial 2026121603: TSIG 'transfer-key'` → `Transfer status: success` |
 
 Seule une requête signée avec la clé peut maintenant obtenir un transfert de zone, et le journal de `ns2` confirme que les transferts utilisent la clé TSIG.
 
@@ -607,7 +607,7 @@ dig @192.168.5.10 version.bind txt chaos +short
 dig @192.168.5.11 version.bind txt chaos +short
 ```
 
-![Version visible avant modification](TP_DNS/2.png)
+![Version visible avant modification](images/2.png)
 
 Ajout de `version "not disclosed";` dans le bloc `options` de `named.conf.options` sur `ns1` puis sur `ns2` :
 
@@ -618,12 +618,12 @@ sudo systemctl restart named
 grep -n "version" /etc/bind/named.conf.options
 ```
 
-![ns1 : version masquée](TP_DNS/2_1_1.png)
-![ns2 : version masquée](TP_DNS/2_1.png)
+![ns1 : version masquée](images/2_1_1.png)
+![ns2 : version masquée](images/2_1.png)
 
 **Résultat**
 
-![Version masquée après modification](TP_DNS/2_1_2.png)
+![Version masquée après modification](images/2_1_2.png)
 
 La réponse est passée de `"9.20.11-1ubuntu2.4-Ubuntu"` à `"not disclosed"` sur les deux serveurs.
 
@@ -644,8 +644,8 @@ sudo ufw status verbose
 
 | Machine | Capture |
 |---|---|
-| ns1 | ![UFW sur ns1](TP_DNS/2_2.png) |
-| ns2 | ![UFW sur ns2](TP_DNS/2_3.png) |
+| ns1 | ![UFW sur ns1](images/2_2.png) |
+| ns2 | ![UFW sur ns2](images/2_3.png) |
 
 Le premier `ufw status` montrait encore d'anciennes règles ouvrant `53/udp` et `53/tcp` à **n'importe quelle source** (`Anywhere`) : elles rendaient le filtrage inutile. Nous les avons supprimées sur `ns1` pour ne garder que les règles limitées au LAN :
 
@@ -655,7 +655,7 @@ sudo ufw delete allow 53/tcp
 sudo ufw status verbose
 ```
 
-![Suppression des règles 53 ouvertes à tous](TP_DNS/2_7.png)
+![Suppression des règles 53 ouvertes à tous](images/2_7.png)
 
 **Tests**
 
@@ -665,11 +665,11 @@ sudo ufw status verbose
   nslookup srv-web.groupe5.lab 192.168.1.11
   ```
 
-  ![Requête bloquée depuis l'hôte : timeout](TP_DNS/2_5.png)
+  ![Requête bloquée depuis l'hôte : timeout](images/2_5.png)
 
 - Depuis `client1` (dans le LAN), les deux serveurs répondent toujours :
 
-  ![Résolution depuis client1 : OK](TP_DNS/2_6.png)
+  ![Résolution depuis client1 : OK](images/2_6.png)
 
 - **Analyse des journaux** : le pare-feu journalise les paquets refusés.
 
@@ -677,7 +677,7 @@ sudo ufw status verbose
   sudo journalctl -k --no-pager | grep "UFW BLOCK" | tail -n 5
   ```
 
-  ![Journal UFW BLOCK](TP_DNS/2_8.png)
+  ![Journal UFW BLOCK](images/2_8.png)
 
 **Résultat** : les requêtes DNS venant de l'extérieur du LAN (ici `SRC=192.168.1.5`, `DPT=53`, protocole UDP) sont bloquées et visibles dans les journaux sous la mention `[UFW BLOCK]`, alors que les clients du LAN continuent de résoudre normalement.
 
@@ -685,9 +685,9 @@ sudo ufw status verbose
 
 Nous avons corrigé le champ SOA (le nom du serveur primaire sortait avec le domaine en double dans les réponses `dig`), incrémenté le serial à `2026121604`, rechargé `ns1`, puis forcé un transfert sur `ns2`.
 
-![Fichier de zone corrigé](TP_DNS/bn_version.png)
-![Serial 04 sur ns1](TP_DNS/bn_version._2png.png)
-![ns2 synchronisé au serial 04](TP_DNS/ss-2.png)
+![Fichier de zone corrigé](images/bn_version.png)
+![Serial 04 sur ns1](images/bn_version._2png.png)
+![ns2 synchronisé au serial 04](images/ss-2.png)
 
 Validation finale depuis `client1` : les deux serveurs répondent en direct et en inverse.
 
@@ -697,7 +697,7 @@ dig @192.168.5.11 srv-web.groupe5.lab +short
 dig @192.168.5.10 -x 192.168.5.20 +short
 ```
 
-![Validation finale](TP_DNS/2_9.png)
+![Validation finale](images/2_9.png)
 
 ---
 
